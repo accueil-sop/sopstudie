@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sopstudie-deployment
+spec:
+  replicas: 3 # Kubernetes lancera 3 exemplaires de ton app
+  selector:
+    matchLabels:
+      app: sopstudie
+  template:
+    metadata:
+      labels:
+        app: sopstudie
+    spec:
+      containers:
+        - name: sopstudie-container
+          image: Sopkoutie/sopstudie-web:latest # REMPLACE 'ton_pseudo'
+          ports:
+            - containerPort: 80
